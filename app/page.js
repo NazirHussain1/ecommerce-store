@@ -67,7 +67,7 @@ export default function HomePage() {
   };
 
   return (
-    <div className="container mt-5">
+    <div className="container mt-3">
 
       <div className="text-center mb-5">
         <h1 className="fw-bold">Our Products</h1>
@@ -88,59 +88,74 @@ export default function HomePage() {
 
       {/* Products */}
       <div className="row">
-        {filteredProducts.length === 0 && (
-          <p className="text-center text-muted">No products found.</p>
-        )}
-
         {filteredProducts.map((p) => (
-          <div className="col-md-4 col-lg-3 mb-4" key={p._id}>
-            <div
-              className="card product-card shadow-sm border-0"
-              style={{
-                borderRadius: "15px",
-                transition: "0.3s",
-                cursor: "pointer",
-              }}
-            >
-              {p.picture && (
-                <img
-                  src={p.picture}
-                  alt={p.name}
-                  className="card-img-top"
-                  style={{
-                    height: "220px",
-                    objectFit: "cover",
-                    borderTopLeftRadius: "15px",
-                    borderTopRightRadius: "15px",
-                  }}
-                />
-              )}
+  <div className="col-md-4 col-lg-3 mb-4" key={p._id}>
+    <div
+      className="card shadow-sm border-0 h-100 product-card"
+      style={{
+        borderRadius: "15px",
+        transition: "0.3s",
+        cursor: "pointer",
+        overflow: "hidden",
+      }}
+    >
+      {/* IMAGE */}
+      {p.picture && (
+        <img
+          src={p.picture}
+          alt={p.name}
+          className="card-img-top"
+          style={{
+            height: "220px",
+            objectFit: "cover",
+          }}
+        />
+      )}
 
-              <div className="card-body">
-                <h5 className="card-title fw-bold">{p.name}</h5>
+      {/* BODY */}
+      <div className="card-body d-flex flex-column">
 
-                <p className="text-success fw-bold mb-1">${p.price}</p>
+        {/* Name */}
+        <h5 className="card-title fw-bold">{p.name}</h5>
 
-                <span className="badge bg-primary mb-2">{p.category}</span>
+        {/* Price + Category */}
+        <div className="d-flex justify-content-between align-items-center mb-2">
+          <p className="text-success fw-bold mb-0">RS.{p.price}</p>
+          <span className="badge bg-primary">{p.category}</span>
+        </div>
 
-                <p className="text-muted" style={{ fontSize: "14px" }}>
-                  {p.description.substring(0, 60)}...
-                </p>
+        {/* Description (2 lines only) */}
+        <p
+          className="text-muted flex-grow-1"
+          style={{
+            fontSize: "14px",
+            lineHeight: "1.3",
+            overflow: "hidden",
+            display: "-webkit-box",
+            WebkitLineClamp: 2,
+            WebkitBoxOrient: "vertical",
+          }}
+        >
+          {p.description}
+        </p>
 
-                <div className="d-flex justify-content-between mt-3">
-                  <button className="btn btn-dark btn-sm">Add To Cart</button>
+        {/* Buttons */}
+        <div className="d-flex justify-content-between mt-3">
+          <button className="btn btn-dark btn-sm">Add To Cart</button>
 
-                  <button
-                    className="btn btn-outline-danger btn-sm"
-                    onClick={() => askDelete(p._id)}
-                  >
-                    Remove
-                  </button>
-                </div>
-              </div>
-            </div>
-          </div>
-        ))}
+          <button
+            className="btn btn-outline-danger btn-sm"
+            onClick={() => askDelete(p._id)}
+          >
+            Remove
+          </button>
+        </div>
+
+      </div>
+    </div>
+  </div>
+))}
+
       </div>
 
       {/* Hover Effect */}

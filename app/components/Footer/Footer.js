@@ -14,7 +14,7 @@ export default function Footer() {
             <h6>Quick Links</h6>
             <ul className="list-unstyled">
               <li><a href="/" className="text-light text-decoration-none">Home</a></li>
-              <li><a href="/components/productDetails" className="text-light text-decoration-none">Add Product</a></li>
+              <li><a href="/productDetails" className="text-light text-decoration-none">Add Product</a></li>
               <li><a href="/contact" className="text-light text-decoration-none">Contact Us</a></li>
             </ul>
           </div>

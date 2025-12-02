@@ -4,7 +4,7 @@ import Link from "next/link";
 
 export default function Navbar() {
   return (
-    <nav className="navbar navbar-dark bg-gray-400 shadow-sm py-2">
+    <nav className="navbar navbar-dark bg-dark shadow-sm py-2">
       <div className="container d-flex align-items-center">
 
         {/* Logo */}
@@ -12,13 +12,19 @@ export default function Navbar() {
           QuickCart
         </Link>
 
-       
-        <div className="d-flex">
+        {/* Links */}
+        <div className="d-flex flex-wrap">
           <Link href="/" className="nav-link text-white me-3">
             Home
           </Link>
-          <Link href="/components/productDetails" className="nav-link text-white me-3">
+          <Link href="/collection" className="nav-link text-white me-3">
+            Collection
+          </Link>
+          <Link href="/productDetails" className="nav-link text-white me-3">
             Add Product
+          </Link>
+          <Link href="/description" className="nav-link text-white me-3">
+            Description
           </Link>
           <Link href="/contact" className="nav-link text-white">
             Contact
